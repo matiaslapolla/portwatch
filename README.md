@@ -1,6 +1,6 @@
 # portwatch
 
-[![npm](https://img.shields.io/npm/v/portwatch.svg)](https://www.npmjs.com/package/portwatch)
+[![version](https://img.shields.io/github/package-json/v/matiaslapolla/portwatch)](./package.json)
 [![CI](https://github.com/matiaslapolla/portwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/matiaslapolla/portwatch/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
@@ -37,13 +37,16 @@ portwatch gives **humans and agents** a safe, structured view and control of loc
 ## Install
 
 ```sh
-# zero-install (recommended)
-npx portwatch                 # interactive TUI
-npx portwatch free 3000       # reclaim a port
+# global (recommended)
+npm i -g github:matiaslapolla/portwatch
+portwatch                     # interactive TUI
+portwatch free 3000           # reclaim a port
 
-# or global
-npm i -g portwatch
+# or zero-install
+npx -y github:matiaslapolla/portwatch
 ```
+
+portwatch installs from GitHub. The `portwatch` package on npm is an unrelated project.
 
 Requires Node ≥ 18. Works on **macOS** and **Linux** (incl. WSL). Native Windows isn't
 supported yet — run it inside WSL.
@@ -100,7 +103,7 @@ your Postgres.
 ### Claude Code
 
 ```sh
-claude mcp add portwatch -- npx -y portwatch mcp
+claude mcp add portwatch -- portwatch mcp
 ```
 
 ### Cursor — `.cursor/mcp.json`
@@ -108,7 +111,7 @@ claude mcp add portwatch -- npx -y portwatch mcp
 ```json
 {
   "mcpServers": {
-    "portwatch": { "command": "npx", "args": ["-y", "portwatch", "mcp"] }
+    "portwatch": { "command": "portwatch", "args": ["mcp"] }
   }
 }
 ```
@@ -117,8 +120,8 @@ claude mcp add portwatch -- npx -y portwatch mcp
 
 ```toml
 [mcp_servers.portwatch]
-command = "npx"
-args = ["-y", "portwatch", "mcp"]
+command = "portwatch"
+args = ["mcp"]
 ```
 
 ## Project & worktree awareness
